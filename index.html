@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunning Todo | Premium Experience</title>
+    <meta name="description" content="Experience the most beautiful and powerful way to manage your day.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="light">
+    <!-- Animated background is handled in CSS -->
+    
+    <main class="container" id="todoContainer">
+        <header class="header">
+            <div>
+                <h1>Todo Master</h1>
+                <p id="taskStats" class="stats">0 tasks remaining</p>
+            </div>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Progress Tracking -->
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <!-- Add Task Section -->
+        <section class="add-task-form">
+            <div class="input-group">
+                <input type="text" id="taskInput" class="input-field" placeholder=" " required autocomplete="off">
+                <label for="taskInput" class="input-label">Task description...</label>
+            </div>
+            
+            <div class="controls-row">
+                <!-- Custom Priority Select -->
+                <div class="custom-select" id="priorityDropdown">
+                    <div class="select-trigger" id="selectTrigger">
+                        <span id="selectedValue">Medium Priority</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="select-options" id="selectOptions">
+                        <div class="option" data-value="high"><span style="color: #ef4444">●</span> High Priority</div>
+                        <div class="option" data-value="medium"><span style="color: #f59e0b">●</span> Medium Priority</div>
+                        <div class="option" data-value="low"><span style="color: #10b981">●</span> Low Priority</div>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin: 0; flex: 1;">
+                    <input type="date" id="dateInput" class="input-field" placeholder=" ">
+                    <label for="dateInput" class="input-label">Deadline</label>
+                </div>
+
+                <button id="addTaskBtn" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+        </section>
+
+        <!-- Action Bar: Filter & Sort -->
+        <div class="action-bar">
+            <div class="tab-group">
+                <button class="tab active" data-filter="all">All</button>
+                <button class="tab" data-filter="pending">Pending</button>
+                <button class="tab" data-filter="completed">Completed</button>
+            </div>
+            <div class="sort-group" id="sortGroup">
+                <button id="sortTrigger" class="tab" style="display: flex; align-items: center; gap: 4px;">
+                    <i class="fas fa-sort-amount-down"></i> <span id="currentSort">Newest</span>
+                </button>
+                <div class="sort-menu" id="sortMenu">
+                    <div class="option" data-sort="newest">Newest First</div>
+                    <div class="option" data-sort="priority">Priority</div>
+                    <div class="option" data-sort="deadline">Deadline</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <ul id="taskList" class="task-list">
+            <!-- Dynamically populated -->
+        </ul>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
